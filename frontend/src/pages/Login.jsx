@@ -28,11 +28,11 @@ const Login = () => {
 
     try {
       setLoading(true);
-      await api.post("/auth/login", {
+      const res = await api.post("/auth/login", {
         email: email.trim(),
         password,
       });
-
+      localStorage.setItem("token", res.data.token);
       await refreshUser();
 
       navigate("/", { replace: true });

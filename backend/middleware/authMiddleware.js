@@ -3,34 +3,24 @@ import User from "../models/User.js";
 
 const authMiddleware = async (req, res, next) => {
   try {
-    const token = req.cookies.token;
+    const authHeader = req.headers.authorization;
 
-    if (!token) {
-      return res.status(401).json({
-        message: "Not authenticated. Please login.",
-      });
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({ message: "Not authorized, no token" });
     }
 
-    // Verify JWT
+    const token = authHeader.split(" ")[1];
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // Find authenticated user
-    const user = await User.findById(decoded.userId).select("-password");
+    req.user = await User.findById(decoded.userId).select("-password");
 
-    if (!user) {
-      return res.status(401).json({
-        message: "User account no longer exists.",
-      });
+    if (!req.user) {
+      return res.status(401).json({ message: "User not found" });
     }
-
-    // Attach user to request
-    req.user = user;
 
     next();
   } catch (error) {
-    return res.status(401).json({
-      message: "Invalid or expired authentication token.",
-    });
+    return res.status(401).json({ message: "Not authorized, invalid token" });
   }
 };
 

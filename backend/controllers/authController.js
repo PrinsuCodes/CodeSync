@@ -67,13 +67,9 @@ export const signup = async (req, res) => {
     );
 
     // Store token in HTTP-only cookie
-    res.cookie("token", token, {
-      ...cookieOptions,
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
-
-    return res.status(201).json({
-      message: "Account created successfully",
+    return res.status(200).json({
+      message: "Signup successful",
+      token,
       user: {
         id: user._id,
         name: user.name,
@@ -132,13 +128,9 @@ export const login = async (req, res) => {
     );
 
     // Set HTTP-only cookie
-    res.cookie("token", token, {
-      ...cookieOptions,
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
-
     return res.status(200).json({
       message: "Login successful",
+      token,
       user: {
         id: user._id,
         name: user.name,
@@ -157,7 +149,6 @@ export const login = async (req, res) => {
 
 
 export const logout = (req, res) => {
-  res.clearCookie("token", cookieOptions);
 
   return res.status(200).json({
     message: "Logout successful",
