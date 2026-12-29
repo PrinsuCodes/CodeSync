@@ -68,7 +68,7 @@ const DashboardShare = () => {
             Share Your Dashboard
           </h2>
           <p className="text-sm text-gray-500 mt-1">
-            Let others see your coding progress..
+            Let others see your coding progress...
           </p>
         </div>
 
