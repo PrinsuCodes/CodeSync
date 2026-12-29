@@ -75,7 +75,7 @@ function Signup() {
           </h2>
 
           <p className="mt-2 text-sm text-gray-500">
-            Start tracking your competitive programming progress.
+            Start tracking your competitive programming progress..
           </p>
         </div>
 
